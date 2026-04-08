@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Việt Nam - Vẻ Đẹp Tiềm Ẩn | Lý Bảo Xuyến</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #6d8299;
+            --accent: #d4a373;
+            --glass: rgba(255, 255, 255, 0.15);
+            --text: #2c3e50;
+            --pastel-gradient: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+            --shadow: 0 25px 50px -12px rgb(0 0 0 / 0.15);
+        }
+        
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Montserrat', sans-serif; 
+        }
+        
+        body { 
+            background: var(--pastel-gradient); 
+            color: var(--text); 
+            overflow-x: hidden; 
+            scroll-behavior: smooth;
+            line-height: 1.6;
+        }
+
+        /* --- HEADER SIÊU XỊN --- */
+        header {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+                        url('https://images.unsplash.com/photo-1509030450996-dd1a26dda07a?q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.25);
+            position: fixed; 
+            width: 100%; 
+            top: 0; 
+            z-index: 1000;
+            transition: all 0.4s ease;
+        }
+        
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+            padding: 15px 8%;
+        }
+        
+        .logo-box { 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+        }
+        
+        .logo-img { 
+            width: 48px; 
+            height: 48px; 
+            border-radius: 50%; 
+            border: 3px solid var(--accent);
+            transition: transform 0.4s ease;
+        }
+        
+        .logo-box:hover .logo-img {
+            transform: rotate(12deg) scale(1.08);
+        }
+        
+        .brand-name { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 1.6rem; 
+            color: white; 
+            text-transform: uppercase; 
+            letter-spacing: 3px;
+            transition: color 0.3s;
+        }
+        
+        .navbar.scrolled .brand-name {
+            color: var(--text);
+        }
+        
+        nav ul { 
+            display: flex; 
+            list-style: none; 
+            gap: 35px; 
+        }
+        
+        nav ul li a {
+            text-decoration: none; 
+            color: white; 
+            font-weight: 500;
+            font-size: 0.95rem; 
+            transition: all 0.4s ease; 
+            text-transform: uppercase;
+            position: relative;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: var(--accent);
+            transition: width 0.4s ease;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent); 
+            transform: scale(1.08);
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .hero-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif; 
+            font-size: 5.2rem;
+            margin-bottom: 20px; 
+            animation: fadeInUp 1.2s ease;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+        
+        .hero-content p { 
+            font-size: 1.25rem; 
+            letter-spacing: 6px; 
+            text-transform: uppercase; 
+            opacity: 0.85;
+            margin-bottom: 10px;
+        }
+        
+        /* --- THÂN TRANG (BODY) --- */
+        .main-content { 
+            padding: 100px 10%; 
+        }
+        
+        .section-title {
+            text-align: center; 
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem; 
+            margin-bottom: 60px; 
+            position: relative;
+            color: var(--text);
+        }
+        
+        .section-title::after {
+            content: ''; 
+            width: 90px; 
+            height: 4px; 
+            background: var(--accent);
+            position: absolute; 
+            bottom: -15px; 
+            left: 50%; 
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        /* Tab Content */
+        .tab-content { 
+            display: none; 
+            animation: fadeIn 0.9s ease forwards;
+        }
+        
+        .tab-content.active { 
+            display: block; 
+        }
+        
+        .grid-premium {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .feature-card {
+            grid-column: span 4;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        
+        .feature-card:hover { 
+            transform: translateY(-20px) scale(1.02); 
+            box-shadow: 0 35px 70px -15px rgb(0 0 0 / 0.2);
+        }
+        
+        .feature-card img { 
+            width: 100%; 
+            height: 260px; 
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        
+        .feature-card:hover img {
+            transform: scale(1.08);
+        }
+        
+        .card-text { 
+            padding: 32px; 
+        }
+        
+        .card-text h3 { 
+            margin-bottom: 16px; 
+            color: var(--accent); 
+            font-size: 1.35rem;
+        }
+        
+        /* Card đặc biệt */
+        .feature-card.special {
+            grid-column: span 8;
+            background: linear-gradient(135deg, #6d8299, #d4a373);
+            color: white;
+        }
+        
+        .feature-card.special h3 {
+            color: white;
+        }
+        
+        /* --- CHÂN TRANG (FOOTER) --- */
+        footer {
+            background: #1a1a1a; 
+            color: white;
+            padding: 80px 10% 30px; 
+            border-radius: 70px 70px 0 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(to right, var(--accent), #fff, var(--accent));
+        }
+        
+        .footer-grid {
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 50px; 
+            margin-bottom: 50px; 
+            text-align: left;
+        }
+        
+        .designer-info {
+            border-left: 4px solid var(--accent); 
+            padding-left: 25px;
+        }
+        
+        .designer-info h2 { 
+            font-family: 'Playfair Display', serif; 
+            color: var(--accent); 
+            font-size: 2rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            transition: all 0.4s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-5px) scale(1.1);
+        }
+        
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(60px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+        
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(30px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        
+        /* Responsive */
+        @media (max-width: 900px) {
+            .feature-card { grid-column: span 12; }
+            .hero-content h1 { font-size: 3.5rem; }
+            .navbar { padding: 15px 5%; }
+            nav ul { gap: 20px; }
+        }
+        
+        @media (max-width: 600px) {
+            .hero-content h1 { font-size: 2.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <header id="top">
+        <div class="navbar" id="navbar">
+            <div class="logo-box">
+                <img src="https://khoinguonsangtao.vn/wp-content/uploads/2022/10/hinh-nen-co-viet-nam-4k.jpg" alt="Logo" class="logo-img">
+                <span class="brand-name">VietNam Spirit</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a onclick="switchTab('home')">Trang Chủ</a></li>
+                    <li><a onclick="switchTab('landscape')">Cảnh Sắc</a></li>
+                    <li><a onclick="switchTab('culture')">Văn Hóa</a></li>
+                    <li><a onclick="switchTab('culinary')">Ẩm Thực</a></li>
+                </ul>
+            </nav>
+        </div>
+        
+        <div class="hero-content">
+            <p>Welcome to our journey</p>
+            <h1>VẺ ĐẸP TIỀM ẨN</h1>
+            <div style="width: 120px; height: 3px; background: white; margin: 25px auto; border-radius: 3px;"></div>
+            <a href="#explore" class="brand-name" 
+               style="font-size: 1.05rem; text-decoration: none; border: 2px solid white; padding: 14px 32px; border-radius: 50px; transition: all 0.4s ease;">
+                Khám Phá Ngay
+            </a>
+        </div>
+    </header>
+
+    <main class="main-content" id="explore">
+       
+        <div id="home" class="tab-content active">
+            <h2 class="section-title">Hành Trình Di Sản</h2>
+            <div class="grid-premium">
+                <div class="feature-card special" style="grid-column: span 8;">
+                    <img src="https://cdn.vntrip.vn/cam-nang/wp-content/uploads/2020/03/hoa-sung-mua-nuoc-noi.jpg" style="height: 420px; opacity: 0.95;">
+                    <div class="card-text">
+                        <h3>Giới thiệu Câu Lạc Bộ</h3>
+                        <p>Chào mừng bạn đến với không gian số của Lý Bảo Xuyến. Tại đây, chúng tôi kết nối những tâm hồn yêu cái đẹp, yêu dải đất hình chữ S. Mỗi hình ảnh, mỗi câu chuyện là một mảnh ghép tạo nên bức tranh Việt Nam rực rỡ và bình yên.</p>
+                    </div>
+                </div>
+                <div class="feature-card" style="grid-column: span 4; background: var(--accent); color: white;">
+                    <div class="card-text">
+                        <h3 style="color: white;">Thông Điệp</h3>
+                        <p>"Đất nước mình còn lạ, cần chi đâu xa." Hãy cùng tôi đi từ đỉnh Fansipan mờ sương đến mũi Cà Mau sóng vỗ để thấy yêu hơn quê hương mình.</p>
+                        <br><br><b></b>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+               <div id="landscape" class="tab-content">
+            <h2 class="section-title">Cảnh Sắc Tiềm Ẩn</h2>
+            
+            <!-- Phần giới thiệu chính -->
+            <div style="background: white; border-radius: 20px; padding: 60px; display: flex; gap: 50px; align-items: center; flex-wrap: wrap; box-shadow: var(--shadow); margin-bottom: 60px;">
+                <img src="https://vietnamadventuretravel.weebly.com/uploads/2/4/2/2/24222226/7199926_orig.jpg" 
+                     style="width: 400px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); object-fit: cover;" 
+                     alt="Cảnh sắc Việt Nam">
+                <div style="flex: 1; min-width: 300px;">
+                    <h3 style="color: var(--accent); font-size: 2.3rem; margin-bottom: 22px; font-family: 'Playfair Display', serif;">
+                        Vẻ Đẹp Thiên Nhiên Tiềm Ẩn Của Việt Nam
+                    </h3>
+                    <p style="font-size: 1.08rem; line-height: 1.8;">
+                        Từ những đỉnh núi hùng vĩ chìm trong sương mù đến những vịnh biển kỳ vĩ, từ hang động huyền bí đến những cánh đồng bậc thang óng ánh, thiên nhiên Việt Nam ẩn chứa vô vàn vẻ đẹp còn chưa được khám phá hết. 
+                        Đây không chỉ là cảnh quan, mà còn là linh hồn của dải đất hình chữ S – nơi con người và thiên nhiên hòa quyện một cách dịu dàng và thiêng liêng.
+                    </p>
+                    <br>
+                    <p style="font-size: 1.08rem; line-height: 1.8; opacity: 0.9;">
+                        Hãy cùng chiêm ngưỡng những kiệt tác thiên nhiên tiềm ẩn, nơi mỗi góc nhìn đều mang đến cảm xúc khó quên về quê hương.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Grid các cảnh sắc -->
+            <div class="grid-premium">
+                <!-- Card 1: Sapa -->
+                <div class="feature-card">
+                    <img src="https://static.vinwonders.com/production/Sapa-Vietnam-In-March-banner.jpg" 
+                         style="height: 260px;" alt="Sapa mờ sương">
+                    <div class="card-text">
+                        <h3>Sapa Mờ Sương – Vùng Cao Tây Bắc</h3>
+                        <p>Những thửa ruộng bậc thang óng ánh dưới nắng mai, bản làng dân tộc nằm nép mình bên sườn núi, và lớp sương mù dày đặc bao phủ như chốn bồng lai tiên cảnh. Sapa là vẻ đẹp thiên nhiên hoang sơ và bình yên nhất Việt Nam.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Hạ Long -->
+                <div class="feature-card">
+                    <img src="https://wallpaperaccess.com/full/201088.jpg" 
+                         style="height: 260px;" alt="Vịnh Hạ Long">
+                    <div class="card-text">
+                        <h3>Vịnh Hạ Long Kỳ Vĩ</h3>
+                        <p>Hàng nghìn đảo đá nhô lên từ mặt nước xanh ngọc, tạo nên một bức tranh thủy mặc sống động. Là kỳ quan thiên nhiên thế giới, Hạ Long ẩn chứa vẻ đẹp huyền bí và sức sống mạnh mẽ của biển cả.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Sơn Đoòng -->
+                <div class="feature-card">
+                    <img src="https://lins.com.vn/wp-content/uploads/2025/07/hang-son-doong-lins-viet-nam-1.jpg" 
+                         style="height: 260px;" alt="Động Sơn Đoòng">
+                    <div class="card-text">
+                        <h3>Động Sơn Đoòng – Kỳ Quan Hang Động</h3>
+                        <p>Lớn nhất thế giới với hệ thống hang động khổng lồ, sông ngầm, rừng nguyên sinh bên trong và những cột thạch nhũ lung linh. Sơn Đoòng là báu vật thiên nhiên tiềm ẩn, nơi con người cảm nhận được sự vĩ đại của tạo hóa.</p>
+                    </div>
+                </div>
+
+                <!-- Card 4: Ruộng bậc thang Mù Cang Chải -->
+                <div class="feature-card">
+                    <img src="https://drscdn.500px.org/photo/1053830293/q%3D80_m%3D1500/v2?sig=be8f4f3c376558b02c58bdcb31a33d6f63634f9da0324ce8d1adde600eae6b1f" 
+                         style="height: 260px;" alt="Ruộng bậc thang Mù Cang Chải">
+                    <div class="card-text">
+                        <h3>Ruộng Bậc Thang Mù Cang Chải</h3>
+                        <p>Những tầng ruộng uốn lượn như dải lụa vàng óng dưới nắng thu, được bàn tay người dân tộc Thái chăm chút qua hàng trăm năm. Đây là kiệt tác kết hợp giữa thiên nhiên và lao động cần cù của con người.</p>
+                    </div>
+                </div>
+
+                <!-- Card 5: Biển Phú Quốc -->
+                <div class="feature-card">
+                    <img src="https://quayphimchupanhphuquoc.com/wp-content/uploads/2021/01/dao-phu-quoc.jpg" 
+                         style="height: 260px;" alt="Biển Phú Quốc">
+                    <div class="card-text">
+                        <h3>Biển Phú Quốc – Ngọc Trai Phương Nam</h3>
+                        <p>Nước biển trong xanh, cát trắng mịn màng và những khu rừng nguyên sinh vẫn còn nguyên vẹn. Phú Quốc là vẻ đẹp tiềm ẩn của miền biển đảo Việt Nam, nơi thiên nhiên ban tặng sự bình yên và tươi đẹp nhất.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phần kết thúc -->
+            <div style="margin-top: 70px; text-align: center; padding: 40px; background: rgba(212, 163, 115, 0.08); border-radius: 25px;">
+                <p style="font-size: 1.15rem; max-width: 800px; margin: 0 auto; line-height: 1.85;">
+                    Cảnh sắc thiên nhiên Việt Nam chính là vẻ đẹp tiềm ẩn lớn lao nhất. 
+                    Nó không chỉ nuôi dưỡng tâm hồn mà còn nhắc nhở chúng ta về trách nhiệm bảo vệ và gìn giữ những món quà quý giá mà tạo hóa đã ban tặng cho dân tộc.
+                </p>
+                <br>
+                <span style="color: var(--accent); font-weight: 600;">#CảnhSắcTiềmẨn #VẻĐẹpViệtNam #LýBảoXuyến</span>
+            </div>
+        </div>
+
+                <div id="culture" class="tab-content">
+            <h2 class="section-title">Bản Sắc Tiềm Ẩn</h2>
+            
+            <!-- Phần giới thiệu chính -->
+            <div style="background: white; border-radius: 30px; padding: 60px; display: flex; gap: 50px; align-items: center; flex-wrap: wrap; box-shadow: var(--shadow); margin-bottom: 60px;">
+                <img src="https://dulichokela.com/wp-content/uploads/2024/05/van-hoa-viet-nam.jpg" 
+                     style="width: 420px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); object-fit: cover;" 
+                     alt="Văn hóa Việt Nam">
+                <div style="flex: 1; min-width: 300px;">
+                    <h3 style="color: var(--accent); font-size: 2.3rem; margin-bottom: 22px; font-family: 'Playfair Display', serif;">
+                        Vẻ Đẹp Tiềm Ẩn Trong Lòng Dân Tộc
+                    </h3>
+                    <p style="font-size: 1.08rem; line-height: 1.8;">
+                        Vẻ đẹp của Việt Nam không chỉ nằm ở những kỳ quan thiên nhiên mà còn ẩn chứa sâu trong những giá trị văn hóa phi vật thể – nơi linh hồn dân tộc được gìn giữ qua bao thế hệ. 
+                        Từ những làn điệu dân ca da diết, nghi thức tín ngưỡng gần gũi với thiên nhiên, đến bàn tay khéo léo của các nghệ nhân làng nghề truyền thống, tất cả đều là những “viên ngọc ẩn” làm nên bản sắc Việt Nam rực rỡ mà bình dị.
+                    </p>
+                    <br>
+                    <p style="font-size: 1.08rem; line-height: 1.8; opacity: 0.9;">
+                        Hãy cùng khám phá những nét đẹp ít người biết, nhưng một khi chạm đến, sẽ khiến bạn yêu quê hương hơn bao giờ hết.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Grid các nét văn hóa tiềm ẩn -->
+            <div class="grid-premium">
+                <!-- Card 1 -->
+                <div class="feature-card">
+                    <img src="https://file3.qdnd.vn/data/images/0/2024/09/28/upload_2058/16.jpg?dpi=150&quality=100&w=870" 
+                         style="height: 260px;" alt="Dân ca Quan họ và Ca trù">
+                    <div class="card-text">
+                        <h3>Dân Ca Quan Họ & Ca Trù</h3>
+                        <p>Những làn điệu đối đáp duyên dáng bên sông nước Bắc Ninh hay tiếng ca trù sâu lắng trong không gian cổ kính – nghệ thuật âm nhạc dân gian được UNESCO vinh danh, ẩn chứa trí tuệ và tình cảm tinh tế của người Việt qua bao thế hệ.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="feature-card">
+                    <img src="http://redsvn.net/wp-content/uploads/2018/08/2016121613062073.png" 
+                         style="height: 260px;" alt="Tín ngưỡng thờ Mẫu">
+                    <div class="card-text">
+                        <h3>Tín Ngưỡng Thờ Mẫu & Cồng Chiêng</h3>
+                        <p>Từ đạo Mẫu Tam Phủ gần gũi với đời sống tâm linh người Việt đến không gian văn hóa cồng chiêng Tây Nguyên vang vọng núi rừng – những nghi thức kết nối con người với thiên nhiên, tổ tiên và cộng đồng.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="feature-card">
+                    <img src="http://hoanghamobile.com/tin-tuc/wp-content/uploads/2023/08/tranh-dong-ho-2.jpg" 
+                         style="height: 260px;" alt="Làng nghề thủ công Việt Nam">
+                    <div class="card-text">
+                        <h3>Làng Nghề Thủ Công</h3>
+                        <p>Bát Tràng nung lửa đất sét, Đông Hồ in tranh dân gian, Vạn Phúc dệt lụa óng ánh, gốm Chăm Bàu Trúc, nón lá Chuông… Những làng nghề truyền thống vẫn âm thầm gìn giữ bí quyết qua hàng trăm năm, là minh chứng sống cho sự khéo léo và kiên trì của người Việt.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phần kết thúc truyền cảm hứng -->
+            <div style="margin-top: 70px; text-align: center; padding: 40px; background: rgba(212, 163, 115, 0.08); border-radius: 25px;">
+                <p style="font-size: 1.15rem; max-width: 800px; margin: 0 auto; line-height: 1.85;">
+                    Vẻ đẹp tiềm ẩn của Việt Nam chính là ở những giá trị giản dị nhưng sâu sắc này. 
+                    Chúng không ồn ào, không phô trương, nhưng khi bạn lắng lòng tìm hiểu, chúng sẽ chạm đến trái tim và khiến bạn tự hào hơn bao giờ hết về dải đất hình chữ S.
+                </p>
+                <br>
+                <span style="color: var(--accent); font-weight: 600;">#VẻĐẹpTiềmẨn #LýBảoXuyến #VietNamSpirit</span>
+            </div>
+        </div>
+
+                <div id="culinary" class="tab-content">
+            <h2 class="section-title">Tinh Hoa Ẩm Thực Tiềm Ẩn</h2>
+            
+            <!-- Phần giới thiệu chính -->
+            <div style="background: white; border-radius: 30px; padding: 60px; display: flex; gap: 50px; align-items: center; flex-wrap: wrap; box-shadow: var(--shadow); margin-bottom: 60px;">
+                <img src="https://bizweb.dktcdn.net/100/361/220/files/am-thuc-viet-nam.jpg?v=1669190116468" 
+                     style="width: 420px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); object-fit: cover;" 
+                     alt="Ẩm thực Việt Nam">
+                <div style="flex: 1; min-width: 300px;">
+                    <h3 style="color: var(--accent); font-size: 2.3rem; margin-bottom: 22px; font-family: 'Playfair Display', serif;">
+                        Hương Vị Tiềm Ẩn Của Đất Việt
+                    </h3>
+                    <p style="font-size: 1.08rem; line-height: 1.8;">
+                        Ẩm thực Việt Nam không chỉ là những món ăn ngon miệng, mà còn là câu chuyện văn hóa, lịch sử và sự khéo léo của người Việt trong việc hòa quyện nguyên liệu thiên nhiên. 
+                        Từ những món ăn đường phố bình dị đến tinh hoa cung đình, mỗi hương vị đều mang vẻ đẹp tiềm ẩn – giản dị mà sâu sắc, gần gũi mà tinh tế.
+                    </p>
+                    <br>
+                    <p style="font-size: 1.08rem; line-height: 1.8; opacity: 0.9;">
+                        Hãy cùng khám phá những món ăn mang đậm hồn cốt dân tộc, nơi mỗi tô phở, ổ bánh mì hay đĩa bún chả đều kể một câu chuyện về quê hương.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Grid các món ăn -->
+            <div class="grid-premium">
+                <!-- Card 1: Phở -->
+                <div class="feature-card">
+                    <img src="https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?w=600" 
+                         style="height: 260px;" alt="Phở Việt Nam">
+                    <div class="card-text">
+                        <h3>Phở – Quốc Hồn Quốc Túy</h3>
+                        <p>Món ăn mang hồn cốt dân tộc với nước dùng trong veo, thơm lừng từ xương bò hầm nhiều giờ, kết hợp với bánh phở mềm mịn và rau thơm tươi. Phở không chỉ là món ăn, mà còn là biểu tượng của sự tinh tế và kiên nhẫn trong ẩm thực Việt.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Bánh Mì -->
+                <div class="feature-card">
+                    <img src="https://channel.mediacdn.vn/428462621602512896/2022/12/8/image007-167048805033092158800.jpg" 
+                         style="height: 260px;" alt="Bánh mì Việt Nam">
+                    <div class="card-text">
+                        <h3>Bánh Mì – Di Sản Thế Giới</h3>
+                        <p>Ổ bánh mì giòn tan, pate béo ngậy, thịt nướng thơm lừng, rau sống tươi mát và nước sốt đặc trưng. Từ món ăn đường phố bình dân, bánh mì Việt Nam đã trở thành một trong những món sandwich ngon nhất thế giới, mang hồn cốt Việt ra toàn cầu.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Bún Chả -->
+                <div class="feature-card">
+                    <img src="https://statics.vinpearl.com/bun-cha-ha-noi-2_1688011803.jpg" 
+                         style="height: 260px;" alt="Bún chả Hà Nội">
+                    <div class="card-text">
+                        <h3>Bún Chả Hà Nội – Hương Vị Thủ Đô</h3>
+                        <p>Thịt chả nướng trên than hoa thơm phức, ăn kèm bún tươi, rau sống và nước chấm chua ngọt đậm đà. Đây là món ăn đại diện cho sự tinh tế trong cách chế biến và sự cân bằng hoàn hảo giữa các giác quan.</p>
+                    </div>
+                </div>
+
+                <!-- Card 4: Cơm Tấm -->
+                <div class="feature-card">
+                    <img src="https://statics.vinpearl.com/com-tam-ngon-o-sai-gon-0_1630562640.jpg" 
+                         style="height: 260px;" alt="Cơm tấm Sài Gòn">
+                    <div class="card-text">
+                        <h3>Cơm Tấm Sài Gòn – Hương Vị Miền Nam</h3>
+                        <p>Cơm tấm với sườn nướng, chả trứng, bì heo giòn tan và nước mắm chua ngọt. Món ăn bình dị nhưng đầy đủ dinh dưỡng, phản ánh tinh thần cần cù và sáng tạo của người dân Nam Bộ.</p>
+                    </div>
+                </div>
+
+                <!-- Card 5: Cao Lầu -->
+                <div class="feature-card">
+                    <img src="http://lantanariverside.com/wp-content/uploads/2024/02/cao-lau-min.jpg" 
+                         style="height: 260px;" alt="Cao lầu Hội An">
+                    <div class="card-text">
+                        <h3>Cao Lầu Hội An – Đặc Sản Tiềm Ẩn</h3>
+                        <p>Món ăn độc đáo của Hội An với sợi mì dai dai, thịt heo quay giòn, rau thơm và nước dùng đậm đà. Cao lầu là minh chứng cho sự giao thoa văn hóa và sự khéo léo của người dân phố cổ.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phần kết thúc -->
+            <div style="margin-top: 70px; text-align: center; padding: 40px; background: rgba(212, 163, 115, 0.08); border-radius: 25px;">
+                <p style="font-size: 1.15rem; max-width: 800px; margin: 0 auto; line-height: 1.85;">
+                    Ẩm thực Việt Nam chính là vẻ đẹp tiềm ẩn được thể hiện qua từng nguyên liệu, từng cách chế biến và từng câu chuyện đằng sau. 
+                    Mỗi món ăn không chỉ nuôi dưỡng cơ thể mà còn nuôi dưỡng tâm hồn và tình yêu quê hương.
+                </p>
+                <br>
+                <span style="color: var(--accent); font-weight: 600;">#ẨmThựcViệtNam #VẻĐẹpTiềmẨn #LýBảoXuyến</span>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="designer-info">
+                <h2>Lý Bảo Xuyến</h2>
+                <p>Lớp 12C1 - Niên khóa 2023-2026</p>
+                <p>Trường THPTDT Nội Trú tỉnh Lào Cai</p>
+            </div>
+            <div>
+                <h4>Khám Phá</h4>
+                <p onclick="switchTab('landscape')" style="cursor: pointer;">Cảnh Thiên Nhiên</p>
+                <p onclick="switchTab('culture')" style="cursor: pointer;">Nét Văn Hóa</p>
+                <p onclick="switchTab('culinary')" style="cursor: pointer;">Món Ăn Ngon</p>
+            </div>
+            <div>
+                <h4>Liên Hệ</h4>
+                <p>Email: xuyenly12c1@gmail.com</p>
+                <p>Địa chỉ: Lào Cai, Việt Nam</p>
+            </div>
+        </div>
+        
+        <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Tiktok"><i class="fab fa-tiktok"></i></a>
+        </div>
+        
+        <div style="border-top: 1px solid #333; padding-top: 25px; font-size: 0.85rem; opacity: 0.65;">
+            &copy; 2026 Designed with ❤️ by Ly Bao Xuyen
+        </div>
+    </footer>
+
+    <script>
+        // JS Xử lý chuyển Tab mượt mà không tải lại trang
+        function switchTab(tabId) {
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+           
+            document.getElementById(tabId).classList.add('active');
+           
+            document.getElementById('explore').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Keyboard support (Esc để về trang chủ)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "Escape") {
+                switchTab('home');
+            }
+        });
+    </script>
+</body>
+</html>
